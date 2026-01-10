@@ -80,7 +80,7 @@ const wishesList = document.getElementById("wishesList");
 const petalContainer = document.getElementById("petalContainer");
 const tingSound = document.getElementById("tingSound");
 
-document.addEventListener("DOMContentLoaded", loadWishes);
+//document.addEventListener("DOMContentLoaded", loadWishes);
 
 form.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -98,7 +98,7 @@ form.addEventListener("submit", async function (e) {
     playSound();
     createPetals();
     form.reset();
-    loadWishes(); // load lại danh sách
+   // loadWishes(); // load lại danh sách
 });
 
 
@@ -134,17 +134,17 @@ function saveWish(wish) {
     localStorage.setItem("weddingWishes", JSON.stringify(wishes));
 }
 
-async function loadWishes() {
-    wishesList.innerHTML = "";
+//async function loadWishes() {
+//     wishesList.innerHTML = "";
 
-    const res = await fetch(API_URL);
-    const data = await res.json();
+//     const res = await fetch(API_URL);
+//     const data = await res.json();
 
-    data.reverse().forEach((wish, i) => {
-        setTimeout(() => addWishToDOM(wish), i * 120);
-    });
-}
-document.addEventListener("DOMContentLoaded", loadWishes);
+//     data.reverse().forEach((wish, i) => {
+//         setTimeout(() => addWishToDOM(wish), i * 120);
+//     });
+// }
+// document.addEventListener("DOMContentLoaded", loadWishes);
 
 
 /* ===== SVG PETAL ===== */
@@ -204,10 +204,10 @@ form.addEventListener("submit", async function (e) {
     await fetch(API_URL, {
   method: "POST",
   mode: "no-cors",
-  headers: {
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify({ name, wish })
+  body: JSON.stringify({
+    name,
+    wish
+  })
 });
 
     // hiệu ứng & sound
@@ -221,7 +221,7 @@ form.addEventListener("submit", async function (e) {
     showMessage("💖 Gửi lời chúc thành công. Cảm ơn bạn!", "success");
 
     // reload comment
-    loadWishes();
+    //loadWishes();
 
   } catch (err) {
     showMessage("❌ Có lỗi xảy ra, vui lòng thử lại!", "error");
