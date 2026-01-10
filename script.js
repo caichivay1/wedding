@@ -90,10 +90,13 @@ form.addEventListener("submit", async function (e) {
     if (!name || !wish) return;
 
     await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, wish })
-    });
+  method: "POST",
+  mode: "no-cors",
+  body: JSON.stringify({
+    name,
+    wish
+  })
+});
 
     playSound();
     createPetals();
@@ -237,3 +240,4 @@ function showMessage(text, type = "success") {
     formMessage.classList.remove("show");
   }, 3000);
 }
+
