@@ -202,10 +202,13 @@ form.addEventListener("submit", async function (e) {
 
   try {
     await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, wish })
-    });
+  method: "POST",
+  mode: "no-cors",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({ name, wish })
+});
 
     // hiệu ứng & sound
     playSound();
