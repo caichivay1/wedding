@@ -97,6 +97,7 @@ form.addEventListener("submit", async function (e) {
     wish
   })
 });
+});
 
 
 /* ===== DOM ===== */
