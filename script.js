@@ -98,12 +98,6 @@ form.addEventListener("submit", async function (e) {
   })
 });
 
-    playSound();
-    createPetals();
-    form.reset();
-   // loadWishes(); // load lại danh sách
-});
-
 
 /* ===== DOM ===== */
 function addWishToDOM(data) {
@@ -240,4 +234,5 @@ function showMessage(text, type = "success") {
     formMessage.classList.remove("show");
   }, 3000);
 }
+
 
